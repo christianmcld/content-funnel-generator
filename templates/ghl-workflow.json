@@ -1,0 +1,122 @@
+{
+  "name": "IG Comment → DM → {{SKILL_NAME}} Lead Magnet",
+  "description": "Automated Instagram comment-to-DM funnel for the {{SKILL_NAME}} lead magnet. Triggers when someone comments '{{KEYWORD}}' on a published post, responds on the comment, sends the landing page link via DM, and follows up with a community invite.",
+  "version": "1.0.0",
+  "brand": "CMNDSHFT",
+  "platform": "GoHighLevel (app.hiviz.co — Ansel sub-account)",
+
+  "trigger": {
+    "type": "instagram_comment",
+    "config": {
+      "page_name": "christian mcleod",
+      "post_type": "published_post",
+      "comment_level": "first_level",
+      "keyword_match": "{{KEYWORD}}",
+      "keyword_match_type": "contains",
+      "case_sensitive": false,
+      "exclude_replies": true,
+      "once_per_contact": true,
+      "notes": "Triggers on any published post where a first-level comment contains the keyword '{{KEYWORD}}'. Fires once per contact to avoid duplicate DMs."
+    }
+  },
+
+  "steps": [
+    {
+      "step": 1,
+      "action": "instagram_comment_reply",
+      "name": "Reply on Comment",
+      "config": {
+        "reply_text": "Sent! Check your DMs for the free {{SKILL_NAME}} guide 🔥",
+        "notes": "Public reply creates social proof and signals to other viewers that commenting the keyword actually works. Keep it short and enthusiastic."
+      }
+    },
+    {
+      "step": 2,
+      "action": "instagram_send_dm",
+      "name": "Send Landing Page DM",
+      "config": {
+        "message": "Hey {{contact.first_name}}! Here's your free {{SKILL_NAME}} guide:\n\n{{LANDING_PAGE_URL}}?name={{contact.first_name}}&email={{contact.email}}\n\n{{BENEFIT_STATEMENT}}\n\nGrab it before I take it down 👊",
+        "notes": "The landing page URL includes name and email params so the form auto-submits on arrival (zero-friction lead capture). If contact has no email on file, the landing page form will pre-fill just the name and ask for email."
+      }
+    },
+    {
+      "step": 3,
+      "action": "wait",
+      "name": "Wait 15 Minutes",
+      "config": {
+        "duration_minutes": 15,
+        "notes": "Give the lead time to open the link and download. Not so long they forget, not so short it feels pushy."
+      }
+    },
+    {
+      "step": 4,
+      "action": "instagram_send_dm",
+      "name": "Follow-Up DM — Community Invite",
+      "config": {
+        "message": "BTW — if you want more stuff like the {{SKILL_NAME}} guide, I drop new AI skills every week inside the CMNDSHFT community.\n\nIt's free to join: https://community.commandshiftai.com\n\nNo fluff, just ready-to-install AI automations for your business.",
+        "notes": "Second touch drives to the community. This is where long-term nurture happens. Keep the tone casual and helpful, not salesy."
+      }
+    }
+  ],
+
+  "setup_guide": {
+    "prerequisites": [
+      "GoHighLevel account with Instagram integration connected",
+      "Instagram Business or Creator account linked to a Facebook Page",
+      "The 'christian mcleod' Instagram page connected in GHL",
+      "Landing page deployed and accessible at the {{LANDING_PAGE_URL}}"
+    ],
+    "instructions": [
+      {
+        "step": 1,
+        "title": "Create the Workflow",
+        "detail": "In GHL, go to Automation > Workflows > Create Workflow. Name it: 'IG Comment → DM → {{SKILL_NAME}} Lead Magnet'"
+      },
+      {
+        "step": 2,
+        "title": "Set the Trigger",
+        "detail": "Add trigger: 'Instagram Comment'. Select page 'christian mcleod'. Set to 'Published Post' and 'First Level Comment'. Add keyword filter: contains '{{KEYWORD}}' (case insensitive). Enable 'Once per contact'."
+      },
+      {
+        "step": 3,
+        "title": "Add Comment Reply",
+        "detail": "Add action: 'Instagram — Reply to Comment'. Set reply text from step 1 config above."
+      },
+      {
+        "step": 4,
+        "title": "Add First DM",
+        "detail": "Add action: 'Instagram — Send DM'. Paste the message from step 2 config. Use GHL merge fields for {{contact.first_name}} and {{contact.email}}. Replace {{LANDING_PAGE_URL}} with the actual deployed URL."
+      },
+      {
+        "step": 5,
+        "title": "Add Wait Step",
+        "detail": "Add action: 'Wait' — set to 15 minutes."
+      },
+      {
+        "step": 6,
+        "title": "Add Follow-Up DM",
+        "detail": "Add action: 'Instagram — Send DM'. Paste the message from step 4 config."
+      },
+      {
+        "step": 7,
+        "title": "Publish",
+        "detail": "Toggle the workflow to 'Published'. Test by commenting the keyword on a recent post from a test account."
+      }
+    ],
+    "testing": [
+      "Comment '{{KEYWORD}}' on a published post from a secondary Instagram account",
+      "Verify: public reply appears within 30 seconds",
+      "Verify: DM arrives with correct landing page URL and merge fields populated",
+      "Verify: landing page auto-fills name and captures the lead",
+      "Verify: follow-up DM arrives ~15 minutes later with community link",
+      "Check GHL contact record: lead should appear with name, email, and 'IG Comment — {{KEYWORD}}' tag"
+    ]
+  },
+
+  "placeholders": {
+    "{{KEYWORD}}": "The Instagram comment keyword (uppercase, e.g., THUMBNAIL, SEO, INBOX)",
+    "{{SKILL_NAME}}": "Human-readable name of the skill/resource (e.g., AI Thumbnail Generator)",
+    "{{LANDING_PAGE_URL}}": "The deployed Vercel URL for the landing page (e.g., https://thumbnail-guide.vercel.app)",
+    "{{BENEFIT_STATEMENT}}": "One sentence describing the core benefit (e.g., This system generates scroll-stopping thumbnails in 30 seconds using AI)"
+  }
+}

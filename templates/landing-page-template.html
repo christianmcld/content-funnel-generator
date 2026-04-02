@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} | CMNDSHFT</title>
+<meta name="description" content="{{SUBTITLE}}">
+<meta property="og:title" content="{{TITLE}} | CMNDSHFT">
+<meta property="og:description" content="{{SUBTITLE}}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230e0e0e'/><text x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='9' font-weight='700' fill='%23cafd00' font-family='system-ui'>CS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CMNDSHFT Landing Page
+   Brand: commandshiftai.com
+   Lime accent, light grey/white background
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f9f9f9;
+  --charcoal: #0e0e0e;
+  --accent: #cafd00;
+  --accent-on: #516700;
+  --accent-light: #f0ffc2;
+  --dark: #0e0e0e;
+  --dark-surface: #1a1919;
+  --border: #e5e2e1;
+  --purple: #a78bfa;
+  --shadow-card: 0 4px 24px rgba(14,14,14,0.08);
+  --shadow-btn: 0 2px 8px rgba(14,14,14,0.1);
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-label: 'Manrope', system-ui, -apple-system, sans-serif;
+  --radius: 0.5rem;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--charcoal);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* --- Utility --- */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.label {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius);
+}
+
+/* --- Fade-in Animations --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Button System --- */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  text-align: center;
+}
+.btn:hover {
+  background: #b8e600;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(14,14,14,0.12);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-btn);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--border);
+}
+.btn--large {
+  padding: 18px 40px;
+  font-size: 15px;
+}
+.btn--full {
+  display: block;
+  width: 100%;
+}
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* --- Sticky Nav --- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249,249,249,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.nav .btn {
+  padding: 10px 24px;
+  font-size: 12px;
+}
+
+/* --- Hero --- */
+.hero {
+  padding: 80px 0 64px;
+  text-align: center;
+}
+.hero .label {
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 56px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: var(--charcoal);
+  margin: 0 auto 24px;
+}
+.hero p {
+  font-size: clamp(16px, 2vw, 20px);
+  color: rgba(44,41,38,0.7);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- Form Section --- */
+.form-section {
+  padding: 64px 0 80px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+/* Social Proof Card */
+.social-card {
+  background: var(--dark);
+  color: #F5F4F0;
+  padding: 40px 32px;
+  border: 1px solid var(--dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.social-card blockquote {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.social-card cite {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Form Card */
+.form-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 40px 32px;
+}
+.form-card h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.form-card .form-sub {
+  font-size: 14px;
+  color: rgba(44,41,38,0.6);
+  margin-bottom: 24px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--charcoal);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(202,253,0,0.2);
+}
+.form-group input::placeholder {
+  color: rgba(44,41,38,0.35);
+}
+.form-submit {
+  margin-top: 8px;
+}
+.form-privacy {
+  margin-top: 12px;
+  font-size: 12px;
+  color: rgba(44,41,38,0.5);
+  text-align: center;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(245,243,237,0.3);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Resource Reveal */
+#resource-reveal {
+  display: none;
+  text-align: center;
+  padding: 40px 32px;
+}
+#resource-reveal h3 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+#resource-reveal p {
+  font-size: 16px;
+  color: rgba(44,41,38,0.7);
+  margin-bottom: 24px;
+}
+#resource-reveal .btn {
+  margin-bottom: 16px;
+}
+#resource-reveal .community-link {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-on);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 16px;
+}
+#resource-reveal .community-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Value Props --- */
+.value-props {
+  padding: 80px 0;
+}
+.section-number {
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-on);
+  margin-bottom: 12px;
+}
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+  line-height: 1.1;
+}
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .value-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.value-card {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+  background: #FFFFFF;
+  border-radius: var(--radius);
+}
+.value-card .check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+}
+.value-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.value-card p {
+  font-size: 15px;
+  color: rgba(44,41,38,0.7);
+  line-height: 1.5;
+}
+
+/* --- Details / Sales Copy --- */
+.details {
+  background: var(--dark);
+  color: #F5F4F0;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+/* Grain texture overlay */
+.details::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+.details .container {
+  position: relative;
+  z-index: 1;
+}
+.details .section-number {
+  color: var(--accent);
+}
+.details .section-heading {
+  color: #f9f9f9;
+}
+.details-prose {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(245,244,240,0.8);
+}
+.details-prose p {
+  margin-bottom: 24px;
+}
+.details-prose strong {
+  color: #F5F4F0;
+  font-weight: 700;
+}
+
+/* --- Bottom CTA --- */
+.bottom-cta {
+  padding: 80px 0;
+  text-align: center;
+}
+.bottom-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.bottom-cta p {
+  font-size: 16px;
+  color: rgba(44,41,38,0.6);
+  margin-bottom: 32px;
+}
+.bottom-cta .keyword-hint {
+  margin-top: 24px;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-on);
+}
+
+/* --- Footer --- */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(26,26,26,0.5);
+}
+.footer strong {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+.footer span {
+  margin: 0 8px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 767px) {
+  .hero { padding: 56px 0 48px; }
+  .form-section { padding: 48px 0 56px; }
+  .social-card { padding: 32px 24px; }
+  .form-card { padding: 32px 24px; }
+  .value-props { padding: 56px 0; }
+  .details { padding: 56px 0; }
+  .bottom-cta { padding: 56px 0; }
+  .nav .btn { padding: 8px 16px; font-size: 11px; }
+  .nav-brand { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==============================
+     1. STICKY NAV BAR
+     ============================== -->
+<nav class="nav">
+  <div class="container">
+    <a href="/" class="nav-brand">CMNDSHFT</a>
+    <a href="#form-section" class="btn">{{CTA_TEXT}}</a>
+  </div>
+</nav>
+
+<!-- ==============================
+     2. HERO SECTION
+     ============================== -->
+<section class="hero">
+  <div class="container">
+    <span class="label fade-in">{{LABEL}}</span>
+    <h1 class="fade-in">{{TITLE}}</h1>
+    <div class="hero-divider fade-in"></div>
+    <p class="fade-in">{{SUBTITLE}}</p>
+  </div>
+</section>
+
+<!-- ==============================
+     3. FORM SECTION
+     ============================== -->
+<section class="form-section" id="form-section">
+  <div class="container">
+    <div class="form-grid">
+
+      <!-- Social Proof Card -->
+      <div class="social-card fade-in">
+        <blockquote>{{SOCIAL_PROOF}}</blockquote>
+        <cite>-- Christian McLeod, CMNDSHFT</cite>
+      </div>
+
+      <!-- Form Card -->
+      <div class="form-card fade-in" id="form-card">
+        <h2>Get Instant Access</h2>
+        <p class="form-sub">Enter your info and the resource is yours. No spam, ever.</p>
+        <form id="lead-form" novalidate>
+          <div class="form-group">
+            <label for="lead-name">First Name</label>
+            <input type="text" id="lead-name" name="name" placeholder="Your first name" required autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="lead-email">Email</label>
+            <input type="email" id="lead-email" name="email" placeholder="you@company.com" required autocomplete="email">
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn--large btn--full" id="submit-btn">{{CTA_TEXT}}</button>
+          </div>
+          <p class="form-privacy">We respect your privacy. Unsubscribe anytime.</p>
+        </form>
+
+        <!-- Resource Reveal (hidden until form submit) -->
+        <div id="resource-reveal">
+          <h3>You're In!</h3>
+          <p>Here's your resource. Check your email too.</p>
+          <a href="{{DOWNLOAD_URL}}" class="btn btn--large" id="download-btn" target="_blank" rel="noopener">Download Now</a>
+          <a href="https://community.commandshiftai.com" class="community-link" target="_blank" rel="noopener">Join the CMNDSHFT Community &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     4. VALUE PROPS — "01 What You Get"
+     ============================== -->
+<section class="value-props">
+  <div class="container">
+    <p class="section-number fade-in">01</p>
+    <h2 class="section-heading fade-in">What You Get</h2>
+    <div class="value-grid">
+
+      <div class="value-card fade-in">
+        <div class="check">&#10003;</div>
+        {{VALUE_PROP_1}}
+      </div>
+
+      <div class="value-card fade-in">
+        <div class="check">&#10003;</div>
+        {{VALUE_PROP_2}}
+      </div>
+
+      <div class="value-card fade-in">
+        <div class="check">&#10003;</div>
+        {{VALUE_PROP_3}}
+      </div>
+
+      <div class="value-card fade-in">
+        <div class="check">&#10003;</div>
+        {{VALUE_PROP_4}}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     5. SALES COPY — "02 The Details"
+     ============================== -->
+<section class="details">
+  <div class="container">
+    <p class="section-number fade-in">02</p>
+    <h2 class="section-heading fade-in">The Details</h2>
+    <div class="details-prose fade-in">
+      {{DETAILS_CONTENT}}
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     6. BOTTOM CTA
+     ============================== -->
+<section class="bottom-cta">
+  <div class="container">
+    <h2 class="fade-in">Ready to Get Started?</h2>
+    <p class="fade-in">Grab the free resource and start building.</p>
+    <a href="#form-section" class="btn btn--large fade-in">{{CTA_TEXT}}</a>
+    <p class="keyword-hint fade-in">Or comment <strong>{{KEYWORD}}</strong> on our latest Instagram post</p>
+  </div>
+</section>
+
+<!-- ==============================
+     7. FOOTER
+     ============================== -->
+<footer class="footer">
+  <div class="container">
+    <strong>CMNDSHFT</strong>
+    <span>&middot;</span>
+    AI Skills for Business Owners
+    <span>&middot;</span>
+    Built with Claude Code
+  </div>
+</footer>
+
+<!-- ==============================
+     JAVASCRIPT — Form Handling & GHL Integration
+     ============================== -->
+<script>
+(function() {
+  'use strict';
+
+  var RESOURCE_SLUG = '{{RESOURCE_SLUG}}';
+  var FORM = document.getElementById('lead-form');
+  var FORM_CARD = document.getElementById('form-card');
+  var REVEAL = document.getElementById('resource-reveal');
+  var SUBMIT_BTN = document.getElementById('submit-btn');
+  var NAME_INPUT = document.getElementById('lead-name');
+  var EMAIL_INPUT = document.getElementById('lead-email');
+
+  // ---- Fade-in animation on scroll ----
+  function initFadeIns() {
+    var els = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry, index) {
+          if (entry.isIntersecting) {
+            // Stagger delay based on position in parent
+            var siblings = entry.target.parentElement.querySelectorAll('.fade-in');
+            var idx = Array.prototype.indexOf.call(siblings, entry.target);
+            entry.target.style.transitionDelay = (idx * 0.1) + 's';
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function(el) { observer.observe(el); });
+    } else {
+      // Fallback: show everything immediately
+      els.forEach(function(el) { el.classList.add('visible'); });
+    }
+  }
+
+  // ---- Lead Capture ----
+  function captureLead(name, email) {
+    return fetch('/api/capture-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, resource: RESOURCE_SLUG })
+    }).then(function(res) {
+      return res.ok;
+    }).catch(function() {
+      return false;
+    });
+  }
+
+  function showResource() {
+    if (FORM) FORM.style.display = 'none';
+    REVEAL.style.display = 'block';
+  }
+
+  function setLoading(loading) {
+    if (loading) {
+      SUBMIT_BTN.disabled = true;
+      SUBMIT_BTN.innerHTML = '<span class="spinner"></span> Sending...';
+    } else {
+      SUBMIT_BTN.disabled = false;
+      SUBMIT_BTN.textContent = '{{CTA_TEXT}}';
+    }
+  }
+
+  // ---- Form Submission ----
+  if (FORM) {
+    FORM.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = NAME_INPUT.value.trim();
+      var email = EMAIL_INPUT.value.trim();
+      if (!name || !email) return;
+
+      setLoading(true);
+      captureLead(name, email).then(function(success) {
+        // Show resource regardless of success (graceful degradation)
+        showResource();
+      });
+    });
+  }
+
+  // ---- URL Parameter Handling (GHL DM support) ----
+  function getParam(key) {
+    var params = new URLSearchParams(window.location.search);
+    return params.get(key) || '';
+  }
+
+  function initUrlParams() {
+    var name = getParam('name') || getParam('first_name');
+    var email = getParam('email');
+
+    if (name && email) {
+      // Both present: auto-submit immediately (zero friction from GHL DM links)
+      NAME_INPUT.value = name;
+      EMAIL_INPUT.value = email;
+      setLoading(true);
+      captureLead(name, email).then(function() {
+        showResource();
+        // Smooth scroll to form section so user sees the download
+        document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+      });
+    } else {
+      // Pre-fill whichever field we have
+      if (name) NAME_INPUT.value = name;
+      if (email) EMAIL_INPUT.value = email;
+    }
+  }
+
+  // ---- Init ----
+  document.addEventListener('DOMContentLoaded', function() {
+    initFadeIns();
+    initUrlParams();
+  });
+})();
+</script>
+
+</body>
+</html>
